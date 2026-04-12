@@ -44,7 +44,7 @@ flist, ext = getimgfiles(path)
 # Try out both the MOSSE and CSRT trackers and observe the difference in accuracy and speed
 ## use pip install opencv-contrib-python if connot find the Tracker{tracker type}_create() API
 # YOUR CODE
-tracker = 
+tracker = cv2.legacy.TrackerCSRT_create()
 
 # initialize the FPS throughput estimator, this is for
 fps = None
@@ -61,17 +61,19 @@ for i in range(len(flist)):
  
 	if initBB is not None:
 		# YOUR CODE: grab the new bounding box coordinates of the object
-		(success, box) = 
+		(success, box) = tracker.update(frame)
 		# check to see if the tracking was a success
 		if success:
             # YOUR CODE: get position of the bouding box
-			(x, y, w, h) = 
+			(x, y, w, h) = [int(v) for v in box]
             # plot the bounding box
 			cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
 		
 		# update the FPS counter
         ## YOUR CODE
-
+		fps.update()
+		fps.stop()
+		
 		# initialize the set of information we'll be displaying on
 		# the frame
 		info = [
